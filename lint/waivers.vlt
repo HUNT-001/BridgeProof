@@ -1,0 +1,10 @@
+`verilator_config
+// Each waiver is scoped to one file + signal and carries its justification.
+
+// W-001: decoder only needs addr[31:12] (window select) and addr[1:0]
+// (alignment); offset bits [11:2] are intentionally ignored.
+lint_off -rule UNUSEDSIGNAL -file "*apb_decoder.sv" -match "*addr*[11:2]*"
+
+// W-002: RESP_EXOKAY is defined for completeness of the AXI encoding table;
+// exclusive accesses are out of scope so it is never driven.
+lint_off -rule UNUSEDPARAM -file "*bridge_pkg.sv" -match "*RESP_EXOKAY*"
